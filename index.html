@@ -1,0 +1,715 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE GRAND | Restaurant Menu</title>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:#E9DDC9;
+  color:#292117;
+  font-family:Georgia,serif;
+}
+
+button { cursor:pointer; }
+
+/* LOCATION SCREEN */
+#gate {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  background:#E9DDC9;
+}
+
+.gate-logo {
+  font-size:39px;
+  letter-spacing:5px;
+  margin-bottom:15px;
+}
+
+.gate-box {
+  background:#FFF9EF;
+  padding:28px 20px;
+  border-radius:16px;
+  width:100%;
+  max-width:380px;
+  box-shadow:0 8px 30px #00000018;
+}
+
+.gate-box p {
+  line-height:1.7;
+  margin:15px 0 22px;
+}
+
+.allow {
+  width:100%;
+  background:#DCC49E;
+  border:none;
+  padding:15px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.deny {
+  width:100%;
+  background:#171717;
+  color:white;
+  border:none;
+  padding:15px;
+  border-radius:8px;
+  font-size:15px;
+}
+
+#locationStatus {
+  margin-top:18px;
+  font-size:13px;
+  color:#725B40;
+}
+
+/* NAVBAR */
+nav {
+  background:#080808;
+  color:#E8D2AE;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+.book {
+  background:#DCC49E;
+  color:#17120D;
+  border:none;
+  padding:11px 15px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:45px 15px;
+  animation:fade 1s ease;
+}
+
+.hero h1 {
+  font-size:42px;
+  letter-spacing:4px;
+}
+
+.hero p {
+  margin-top:12px;
+  color:#76634D;
+}
+
+.line {
+  width:65px;
+  height:3px;
+  background:#B99B6D;
+  margin:20px auto;
+}
+
+/* CUSTOMER */
+.details,.cart {
+  background:#FFF9EF;
+  margin:15px;
+  padding:22px;
+  border-radius:13px;
+  box-shadow:0 5px 20px #00000012;
+}
+
+.details h2,.cart h2 {
+  margin-bottom:15px;
+}
+
+.details input {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #C9B99F;
+  border-radius:7px;
+  font-size:16px;
+}
+
+/* MENU */
+.heading {
+  text-align:center;
+  margin:35px 0 20px;
+  font-size:29px;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:15px;
+}
+
+.food {
+  background:#FFF9EF;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 5px 16px #00000018;
+  animation:slideUp .8s ease both;
+  transition:.35s;
+}
+
+.food:nth-child(2) {animation-delay:.15s;}
+.food:nth-child(3) {animation-delay:.3s;}
+.food:nth-child(4) {animation-delay:.45s;}
+
+.food:hover {
+  transform:translateY(-7px) scale(1.02);
+}
+
+.food-picture {
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:72px;
+  background:linear-gradient(135deg,#D6C09D,#F5E8D2);
+  animation:floating 3s ease-in-out infinite;
+}
+
+.food-info {padding:14px;}
+
+.food-info h3 {
+  font-size:17px;
+  min-height:40px;
+}
+
+.price {
+  color:#9A713B;
+  font-size:21px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.add {
+  width:100%;
+  background:#111;
+  color:#E8D2AE;
+  border:none;
+  padding:11px;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+/* CART */
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:13px 0;
+  border-bottom:1px solid #D8CBB6;
+}
+
+.qty {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.qty button {
+  background:#17120D;
+  color:white;
+  border:none;
+  border-radius:5px;
+  padding:6px 10px;
+}
+
+.total {
+  font-size:23px;
+  font-weight:bold;
+  margin:20px 0;
+}
+
+.order {
+  background:#DCC49E;
+  color:#17120D;
+  border:none;
+  width:100%;
+  padding:16px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* FOOTER */
+footer {
+  margin-top:35px;
+  padding:35px 15px;
+  background:#080808;
+  color:#E8D2AE;
+  text-align:center;
+}
+
+footer p {
+  color:#C4B49D;
+  margin-top:12px;
+}
+
+/* ANIMATIONS */
+@keyframes slideUp {
+  from {opacity:0;transform:translateY(35px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes floating {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-6px);}
+}
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+@media(max-width:360px) {
+  .menu {gap:9px;padding:9px;}
+  .food-info {padding:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCATION PERMISSION -->
+<div id="gate">
+
+  <h1 class="gate-logo">THE GRAND</h1>
+
+  <div class="gate-box">
+    <h2>Welcome to The Grand</h2>
+
+    <p>
+      To access our restaurant's digital menu,
+      please allow your location.
+      <br><br>
+      This menu is available within 100 metres
+      of our restaurant.
+    </p>
+
+    <button class="allow" onclick="allowLocation()">
+      ✓ ALLOW LOCATION
+    </button>
+
+    <button class="deny" onclick="denyLocation()">
+      ✕ DON'T ALLOW
+    </button>
+
+    <div id="locationStatus">
+      Location permission has not been requested.
+    </div>
+  </div>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website" style="display:none">
+
+<nav>
+  <div class="logo">THE GRAND</div>
+  <button class="book" onclick="bookTable()">
+    BOOK TABLE
+  </button>
+</nav>
+
+<section class="hero">
+  <h1>THE GRAND</h1>
+  <div class="line"></div>
+  <p>WELCOME TO OUR RESTAURANT</p>
+  <p>Discover Delicious Food & Great Taste</p>
+</section>
+
+<section class="details" id="customer">
+  <h2>Customer Details</h2>
+
+  <input id="customerName"
+    type="text"
+    placeholder="Enter Your Full Name"
+    maxlength="60">
+
+  <input id="tableNumber"
+    type="number"
+    placeholder="Enter Your Table Number"
+    min="1" max="999">
+</section>
+
+<h2 class="heading">OUR SPECIAL MENU</h2>
+
+<section class="menu">
+
+  <div class="food">
+    <div class="food-picture">🍗</div>
+    <div class="food-info">
+      <h3>Chicken Paneer</h3>
+      <div class="price">₹150</div>
+      <button class="add" onclick="add(0)">ADD +</button>
+    </div>
+  </div>
+
+  <div class="food">
+    <div class="food-picture">🍛</div>
+    <div class="food-info">
+      <h3>Chicken Mandhi</h3>
+      <div class="price">₹599</div>
+      <button class="add" onclick="add(1)">ADD +</button>
+    </div>
+  </div>
+
+  <div class="food">
+    <div class="food-picture">🥟</div>
+    <div class="food-info">
+      <h3>Chicken Momo</h3>
+      <div class="price">₹70</div>
+      <button class="add" onclick="add(2)">ADD +</button>
+    </div>
+  </div>
+
+  <div class="food">
+    <div class="food-picture">🍕</div>
+    <div class="food-info">
+      <h3>Chicken Pizza</h3>
+      <div class="price">₹200</div>
+      <button class="add" onclick="add(3)">ADD +</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="cart">
+  <h2>🛒 YOUR ORDER</h2>
+
+  <div id="cartItems">Your cart is empty.</div>
+
+  <div class="total" id="total">Total: ₹0</div>
+
+  <button class="order" onclick="sendOrder()">
+    ORDER ON WHATSAPP
+  </button>
+</section>
+
+<footer>
+  <h2>THE GRAND</h2>
+  <p>Good Food. Great Experience.</p>
+  <p>Thank you for visiting us!</p>
+  <p>Hutton Road, Asansol, West Bengal 713301</p>
+  <p>© 2026 THE GRAND</p>
+</footer>
+
+</div>
+
+<script>
+
+// RESTAURANT LOCATION
+const restaurantLat = 23.6815734;
+const restaurantLon = 86.9690241;
+const radius = 100;
+
+// WHATSAPP
+const whatsappNumber = "916205134200";
+
+// MENU
+const foods = [
+  {name:"Chicken Paneer",price:150},
+  {name:"Chicken Mandhi",price:599},
+  {name:"Chicken Momo",price:70},
+  {name:"Chicken Pizza",price:200}
+];
+
+let cart = {};
+let insideRestaurant = false;
+let locationWatch = null;
+
+// DISTANCE CALCULATOR
+function getDistance(lat1,lon1,lat2,lon2) {
+
+  const R = 6371000;
+  const rad = x => x * Math.PI / 180;
+
+  const dLat = rad(lat2-lat1);
+  const dLon = rad(lon2-lon1);
+
+  const a =
+    Math.sin(dLat/2)**2 +
+    Math.cos(rad(lat1)) *
+    Math.cos(rad(lat2)) *
+    Math.sin(dLon/2)**2;
+
+  return 2 * R * Math.atan2(
+    Math.sqrt(a),Math.sqrt(1-a)
+  );
+}
+
+// SHOW/HIDE WEBSITE
+function setAccess(allowed,message) {
+
+  insideRestaurant = allowed;
+
+  document.getElementById("gate").style.display =
+    allowed ? "none" : "flex";
+
+  document.getElementById("website").style.display =
+    allowed ? "block" : "none";
+
+  document.getElementById("locationStatus").innerText =
+    message;
+}
+
+// CUSTOMER ALLOWS LOCATION
+function allowLocation() {
+
+  if (!navigator.geolocation) {
+    setAccess(false,"Your browser does not support GPS.");
+    return;
+  }
+
+  document.getElementById("locationStatus").innerText =
+    "Checking your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    verifyLocation,
+    locationError,
+    {
+      enableHighAccuracy:true,
+      timeout:20000,
+      maximumAge:0
+    }
+  );
+
+  if (locationWatch === null) {
+
+    locationWatch = navigator.geolocation.watchPosition(
+      verifyLocation,
+      locationError,
+      {
+        enableHighAccuracy:true,
+        timeout:20000,
+        maximumAge:0
+      }
+    );
+  }
+}
+
+// VERIFY CUSTOMER LOCATION
+function verifyLocation(position) {
+
+  const p = position.coords;
+
+  const meters = getDistance(
+    restaurantLat,
+    restaurantLon,
+    p.latitude,
+    p.longitude
+  );
+
+  const accuracy = p.accuracy;
+
+  // Conservative check using reported GPS accuracy.
+  if (meters + accuracy <= radius) {
+
+    setAccess(true,"Location verified.");
+
+  } else {
+
+    setAccess(false,
+      "Access denied. This menu is only available within 100 metres of The Grand. Approximate distance: " +
+      Math.round(meters) + " metres."
+    );
+
+  }
+}
+
+// LOCATION ERROR
+function locationError(error) {
+
+  if (error.code === 1) {
+    setAccess(false,
+      "Location permission denied. Please enable location permission in your browser settings and try again."
+    );
+  } else {
+    setAccess(false,
+      "Unable to verify your location. Please enable GPS and try again."
+    );
+  }
+}
+
+// CUSTOMER DOES NOT ALLOW LOCATION
+function denyLocation() {
+
+  insideRestaurant = false;
+
+  if (locationWatch !== null) {
+    navigator.geolocation.clearWatch(locationWatch);
+    locationWatch = null;
+  }
+
+  setAccess(false,
+    "You selected Don't Allow. Location permission is required to access The Grand menu. You can choose Allow Location to try again."
+  );
+}
+
+// ADD FOOD
+function add(index) {
+
+  if (!insideRestaurant) {
+    alert("Location verification required.");
+    return;
+  }
+
+  cart[index] = (cart[index] || 0) + 1;
+
+  updateCart();
+}
+
+// CHANGE QUANTITY
+function changeQty(index,amount) {
+
+  cart[index] += amount;
+
+  if (cart[index] <= 0) {
+    delete cart[index];
+  }
+
+  updateCart();
+}
+
+// UPDATE CART
+function updateCart() {
+
+  let total = 0;
+  let html = "";
+
+  Object.keys(cart).forEach(index => {
+
+    const food = foods[index];
+    const qty = cart[index];
+    const subtotal = food.price * qty;
+
+    total += subtotal;
+
+    html += `
+      <div class="cart-item">
+        <div>
+          <b>${food.name}</b><br>
+          ₹${food.price} × ${qty} = ₹${subtotal}
+        </div>
+
+        <div class="qty">
+          <button onclick="changeQty(${index},-1)">−</button>
+          ${qty}
+          <button onclick="changeQty(${index},1)">+</button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("cartItems").innerHTML =
+    html || "Your cart is empty.";
+
+  document.getElementById("total").innerText =
+    "Total: ₹" + total;
+}
+
+// SEND WHATSAPP ORDER
+function sendOrder() {
+
+  if (!insideRestaurant) {
+    alert("Location verification required.");
+    return;
+  }
+
+  const name =
+    document.getElementById("customerName").value.trim();
+
+  const table =
+    document.getElementById("tableNumber").value.trim();
+
+  if (!name || !table ||
+      !/^\d+$/.test(table) ||
+      Number(table) < 1 ||
+      Number(table) > 999) {
+
+    alert("Please enter your name and a valid table number.");
+    return;
+  }
+
+  if (Object.keys(cart).length === 0) {
+    alert("Please add food to your cart.");
+    return;
+  }
+
+  let total = 0;
+
+  let message =
+    "🍽️ NEW FOOD ORDER - THE GRAND\n\n";
+
+  message += "Customer Name: " + name + "\n";
+  message += "Table Number: " + table + "\n\n";
+  message += "ORDER DETAILS:\n";
+
+  Object.keys(cart).forEach(index => {
+
+    const food = foods[index];
+    const qty = cart[index];
+    const subtotal = food.price * qty;
+
+    total += subtotal;
+
+    message += food.name +
+      " x " + qty +
+      " = Rs. " + subtotal + "\n";
+  });
+
+  message += "\nTOTAL: Rs. " + total;
+  message += "\n\nThank you - THE GRAND";
+
+  const url =
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url,"_blank");
+}
+
+// BOOKING
+function bookTable() {
+
+  document.getElementById("customer").scrollIntoView({
+    behavior:"smooth"
+  });
+
+  document.getElementById("customerName").focus();
+}
+
+</script>
+</body>
+</html>
